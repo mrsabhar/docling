@@ -1,0 +1,181 @@
+{
+  "description": "Experiment matrix run by kit/run_all.py. Thread placeholders: {all} = physical cores, {pcores} = P-core count (hybrid CPUs; equals {all} elsewhere). 'affinity': 'pcores' pins the run to P-cores.",
+  "entries": [
+    {
+      "experiment": "A-baseline",
+      "suffix": "default",
+      "ocr": [
+        "off",
+        "on"
+      ],
+      "worker_args": [],
+      "env": {},
+      "full_runs": true,
+      "notes": "Upstream defaults: Heron on Transformers (torch), TableFormer v1 (torch), RapidOCR on ONNX Runtime, num_threads=4."
+    },
+    {
+      "experiment": "B1-layout-onnxruntime",
+      "suffix": "default",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--layout-engine",
+        "onnxruntime"
+      ],
+      "env": {},
+      "notes": "Heron ONNX export on ONNX Runtime CPU. Separates the ONNX graph effect from the OpenVINO effect."
+    },
+    {
+      "experiment": "B2-layout-openvino",
+      "suffix": "f32",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--layout-engine",
+        "openvino",
+        "--ov-precision",
+        "f32"
+      ],
+      "env": {},
+      "notes": "Heron ONNX export on OpenVINO CPU, FP32."
+    },
+    {
+      "experiment": "B2-layout-openvino",
+      "suffix": "f32-cache",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--layout-engine",
+        "openvino",
+        "--ov-precision",
+        "f32",
+        "--ov-cache-dir",
+        "{cache}/ov-cache"
+      ],
+      "env": {},
+      "notes": "Same with the OpenVINO compiled-model cache (cold start)."
+    },
+    {
+      "experiment": "B2-layout-openvino",
+      "suffix": "device-default-precision",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--layout-engine",
+        "openvino",
+        "--ov-precision",
+        "default"
+      ],
+      "env": {},
+      "only_if_isa": [
+        "amx_bf16",
+        "avx512_bf16"
+      ],
+      "notes": "Device default precision (bf16 on AMX / AVX-512 BF16 CPUs). Skipped on CPUs without BF16 hardware."
+    },
+    {
+      "experiment": "C1-ocr-openvino",
+      "suffix": "default",
+      "ocr": [
+        "on"
+      ],
+      "worker_args": [
+        "--ocr-backend",
+        "openvino"
+      ],
+      "env": {},
+      "notes": "RapidOCR on OpenVINO. No Docling code change."
+    },
+    {
+      "experiment": "T1-table-fast",
+      "suffix": "default",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--table-mode",
+        "fast"
+      ],
+      "env": {},
+      "notes": "TableFormer v1 in fast mode (user option; output can change)."
+    },
+    {
+      "experiment": "T2-tableformer-v2",
+      "suffix": "default",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--table-model",
+        "v2"
+      ],
+      "env": {},
+      "notes": "TableFormer v2 (docling-project/TableFormerV2; user option; output can change)."
+    },
+    {
+      "experiment": "D1-threads",
+      "suffix": "all-cores",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--num-threads",
+        "{all}"
+      ],
+      "env": {},
+      "notes": "num_threads = physical cores (Docling default is 4)."
+    },
+    {
+      "experiment": "D1-threads",
+      "suffix": "pcores-pinned",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [
+        "--num-threads",
+        "{pcores}"
+      ],
+      "env": {},
+      "affinity": "pcores",
+      "hybrid_only": true,
+      "notes": "Hybrid CPUs only: num_threads = P-cores, process pinned to P-cores."
+    },
+    {
+      "experiment": "D2-omp-passive",
+      "suffix": "default",
+      "ocr": [
+        "off"
+      ],
+      "worker_args": [],
+      "env": {
+        "OMP_WAIT_POLICY": "PASSIVE"
+      },
+      "notes": "OpenMP threads sleep instead of spin-waiting between pipelined stages."
+    },
+    {
+      "experiment": "OPT-combined",
+      "suffix": "ov-layout-ov-ocr",
+      "ocr": [
+        "off",
+        "on"
+      ],
+      "worker_args": [
+        "--layout-engine",
+        "openvino",
+        "--ov-precision",
+        "f32",
+        "--ocr-backend",
+        "openvino",
+        "--ov-cache-dir",
+        "{cache}/ov-cache"
+      ],
+      "env": {},
+      "full_runs": true,
+      "notes": "Combined user-available optimized path: OpenVINO layout (FP32) + RapidOCR OpenVINO + compiled-model cache."
+    }
+  ]
+}

@@ -93,6 +93,9 @@ def build_converter(args: argparse.Namespace):
         OcrAutoOptions,
         PdfPipelineOptions,
         RapidOcrOptions,
+        TableFormerMode,
+        TableStructureOptions,
+        TableStructureV2Options,
     )
     from docling.document_converter import DocumentConverter, PdfFormatOption
 
@@ -102,7 +105,12 @@ def build_converter(args: argparse.Namespace):
     opts = PdfPipelineOptions(accelerator_options=AcceleratorOptions(**accel_kwargs))
     opts.do_ocr = args.ocr == "on"
     opts.do_table_structure = True
-    opts.table_structure_options.do_cell_matching = True
+    if args.table_model == "v2":
+        opts.table_structure_options = TableStructureV2Options(do_cell_matching=True)
+    else:
+        opts.table_structure_options = TableStructureOptions(
+            do_cell_matching=True, mode=TableFormerMode(args.table_mode)
+        )
     if args.ocr_engine == "rapidocr":
         opts.ocr_options = RapidOcrOptions(
             backend=args.ocr_backend, rapidocr_params=parse_params(args.rapidocr_param)
@@ -249,6 +257,13 @@ def main() -> None:
     parser.add_argument(
         "--ov-cache-dir", type=Path, help="OpenVINO compiled-model cache folder"
     )
+    parser.add_argument("--table-model", choices=["v1", "v2"], default="v1")
+    parser.add_argument(
+        "--table-mode",
+        choices=["accurate", "fast"],
+        default="accurate",
+        help="TableFormer v1 mode",
+    )
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--num-threads", type=int)
     parser.add_argument("--layout-batch-size", type=int)
@@ -333,6 +348,8 @@ def main() -> None:
             if args.layout_engine == "openvino"
             else None,
             "rapidocr_params": parse_params(args.rapidocr_param),
+            "table_model": args.table_model,
+            "table_mode": args.table_mode if args.table_model == "v1" else None,
             "ov_streams": args.ov_streams,
             "ov_cache_dir": str(args.ov_cache_dir) if args.ov_cache_dir else None,
             "layout_batch_size": opts.layout_batch_size,
