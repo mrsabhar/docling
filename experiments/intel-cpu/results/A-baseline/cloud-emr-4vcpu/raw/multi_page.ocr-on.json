@@ -1,0 +1,515 @@
+{
+  "runtime_versions": {
+    "torch": "2.16.0",
+    "onnxruntime": "1.32.0",
+    "openvino": "2026.5.1",
+    "rapidocr": "3.10.0"
+  },
+  "doc_id": "multi_page",
+  "doc": "tests/data/pdf/sources/multi_page.pdf",
+  "ocr": "on",
+  "config": {
+    "device": "cpu",
+    "num_threads_arg": null,
+    "num_threads_effective": 4,
+    "ocr_engine": "rapidocr",
+    "ocr_backend": "onnxruntime",
+    "layout_engine": "transformers",
+    "ov_hint": null,
+    "ov_precision": null,
+    "rapidocr_params": {},
+    "table_model": "v1",
+    "table_mode": "accurate",
+    "ov_streams": null,
+    "ov_cache_dir": null,
+    "layout_batch_size": 4,
+    "table_batch_size": 4,
+    "ocr_batch_size": 4,
+    "page_batch_size": 4,
+    "warmup": 1,
+    "runs": 5,
+    "rss_method": "psutil RSS sampled every 10.0 ms; OS high-water: ru_maxrss (POSIX) / PeakWorkingSetSize (Windows)"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null,
+    "OMP_WAIT_POLICY": null,
+    "MKL_NUM_THREADS": null,
+    "MKL_DYNAMIC": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null,
+    "KMP_AFFINITY": null,
+    "KMP_BLOCKTIME": null,
+    "KMP_HW_SUBSET": null,
+    "DNNL_MAX_CPU_ISA": null,
+    "ONEDNN_MAX_CPU_ISA": null,
+    "ORT_NUM_THREADS": null,
+    "OV_CPU_THREADS_NUM": null,
+    "TBB_NUM_THREADS": null,
+    "TORCH_NUM_THREADS": null,
+    "DOCLING_NUM_THREADS": null,
+    "DOCLING_DEVICE": null,
+    "DOCLING_PERF_PAGE_BATCH_SIZE": null,
+    "DOCLING_PERF_DOC_BATCH_SIZE": null,
+    "DOCLING_PERF_DOC_BATCH_CONCURRENCY": null,
+    "CUDA_VISIBLE_DEVICES": null
+  },
+  "torch_threads": {
+    "intra_op": 4,
+    "inter_op": 4
+  },
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "pid_cpu_affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cold": {
+    "wall_s": 4.681552692999958,
+    "status": "success",
+    "pages": 5,
+    "timings": {
+      "pipeline_total": {
+        "total_s": 4.666142235000052,
+        "count": 1,
+        "scope": "document"
+      },
+      "page_parse": {
+        "total_s": 0.2940948160000971,
+        "count": 5,
+        "scope": "page"
+      },
+      "layout": {
+        "total_s": 4.564832045999992,
+        "count": 2,
+        "scope": "page"
+      },
+      "ocr": {
+        "total_s": 0.02274199899989071,
+        "count": 5,
+        "scope": "page"
+      },
+      "layout_postprocess": {
+        "total_s": 0.01489656599983391,
+        "count": 5,
+        "scope": "page"
+      },
+      "table_structure": {
+        "total_s": 0.00020387400013532897,
+        "count": 5,
+        "scope": "page"
+      },
+      "page_assemble": {
+        "total_s": 0.0010320870001123694,
+        "count": 5,
+        "scope": "page"
+      },
+      "doc_assemble": {
+        "total_s": 0.01667052099992361,
+        "count": 1,
+        "scope": "document"
+      },
+      "reading_order": {
+        "total_s": 0.016041322000091895,
+        "count": 1,
+        "scope": "document"
+      },
+      "doc_enrich": {
+        "total_s": 0.0004189050000604766,
+        "count": 1,
+        "scope": "document"
+      }
+    },
+    "rss_peak_bytes": 2070106112,
+    "errors": [],
+    "import_s": 1.7508989639998163,
+    "init_pipeline_s": 5.045294745000092,
+    "first_convert_s": 4.681552692999958,
+    "total_s": 11.47791637599994
+  },
+  "warmup": [
+    {
+      "wall_s": 3.5020617919999495,
+      "status": "success",
+      "pages": 5,
+      "timings": {
+        "pipeline_total": {
+          "total_s": 3.4935488250000617,
+          "count": 1,
+          "scope": "document"
+        },
+        "page_parse": {
+          "total_s": 0.04503248499986512,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout": {
+          "total_s": 3.4035689739998816,
+          "count": 2,
+          "scope": "page"
+        },
+        "ocr": {
+          "total_s": 0.023777830000199174,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout_postprocess": {
+          "total_s": 0.013709869000422259,
+          "count": 5,
+          "scope": "page"
+        },
+        "table_structure": {
+          "total_s": 0.0001620629996068601,
+          "count": 5,
+          "scope": "page"
+        },
+        "page_assemble": {
+          "total_s": 0.0007605740001963568,
+          "count": 5,
+          "scope": "page"
+        },
+        "doc_assemble": {
+          "total_s": 0.01528156500012301,
+          "count": 1,
+          "scope": "document"
+        },
+        "reading_order": {
+          "total_s": 0.014721567999913532,
+          "count": 1,
+          "scope": "document"
+        },
+        "doc_enrich": {
+          "total_s": 0.0004088959999535291,
+          "count": 1,
+          "scope": "document"
+        }
+      },
+      "rss_peak_bytes": 2095566848,
+      "errors": []
+    }
+  ],
+  "runs": [
+    {
+      "wall_s": 3.3499509529999614,
+      "status": "success",
+      "pages": 5,
+      "timings": {
+        "pipeline_total": {
+          "total_s": 3.341469986999982,
+          "count": 1,
+          "scope": "document"
+        },
+        "page_parse": {
+          "total_s": 0.04149339099990357,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout": {
+          "total_s": 3.256565288000047,
+          "count": 2,
+          "scope": "page"
+        },
+        "ocr": {
+          "total_s": 0.025122820999740725,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout_postprocess": {
+          "total_s": 0.015305874000205222,
+          "count": 5,
+          "scope": "page"
+        },
+        "table_structure": {
+          "total_s": 0.00013208000018494204,
+          "count": 5,
+          "scope": "page"
+        },
+        "page_assemble": {
+          "total_s": 0.000831023999808167,
+          "count": 5,
+          "scope": "page"
+        },
+        "doc_assemble": {
+          "total_s": 0.01520013000003928,
+          "count": 1,
+          "scope": "document"
+        },
+        "reading_order": {
+          "total_s": 0.01475537299984353,
+          "count": 1,
+          "scope": "document"
+        },
+        "doc_enrich": {
+          "total_s": 0.0004066939998210728,
+          "count": 1,
+          "scope": "document"
+        }
+      },
+      "rss_peak_bytes": 2298171392,
+      "errors": []
+    },
+    {
+      "wall_s": 3.3802007799999956,
+      "status": "success",
+      "pages": 5,
+      "timings": {
+        "pipeline_total": {
+          "total_s": 3.3712242159999732,
+          "count": 1,
+          "scope": "document"
+        },
+        "page_parse": {
+          "total_s": 0.03959080899971923,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout": {
+          "total_s": 3.287964398999975,
+          "count": 2,
+          "scope": "page"
+        },
+        "ocr": {
+          "total_s": 0.020654100000001563,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout_postprocess": {
+          "total_s": 0.014389897999990353,
+          "count": 5,
+          "scope": "page"
+        },
+        "table_structure": {
+          "total_s": 0.00017279599978792248,
+          "count": 5,
+          "scope": "page"
+        },
+        "page_assemble": {
+          "total_s": 0.0007527440000103525,
+          "count": 5,
+          "scope": "page"
+        },
+        "doc_assemble": {
+          "total_s": 0.01475060100005976,
+          "count": 1,
+          "scope": "document"
+        },
+        "reading_order": {
+          "total_s": 0.014297396000074514,
+          "count": 1,
+          "scope": "document"
+        },
+        "doc_enrich": {
+          "total_s": 0.0003528649999680056,
+          "count": 1,
+          "scope": "document"
+        }
+      },
+      "rss_peak_bytes": 2271518720,
+      "errors": []
+    },
+    {
+      "wall_s": 3.5140899699999864,
+      "status": "success",
+      "pages": 5,
+      "timings": {
+        "pipeline_total": {
+          "total_s": 3.5063719249999394,
+          "count": 1,
+          "scope": "document"
+        },
+        "page_parse": {
+          "total_s": 0.04205534199991234,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout": {
+          "total_s": 3.4162632579998444,
+          "count": 2,
+          "scope": "page"
+        },
+        "ocr": {
+          "total_s": 0.025462068000024374,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout_postprocess": {
+          "total_s": 0.01347558000020399,
+          "count": 5,
+          "scope": "page"
+        },
+        "table_structure": {
+          "total_s": 0.00016268600006696943,
+          "count": 5,
+          "scope": "page"
+        },
+        "page_assemble": {
+          "total_s": 0.0007534869998835347,
+          "count": 5,
+          "scope": "page"
+        },
+        "doc_assemble": {
+          "total_s": 0.012963139000021329,
+          "count": 1,
+          "scope": "document"
+        },
+        "reading_order": {
+          "total_s": 0.012520838999989792,
+          "count": 1,
+          "scope": "document"
+        },
+        "doc_enrich": {
+          "total_s": 0.00033809600017775665,
+          "count": 1,
+          "scope": "document"
+        }
+      },
+      "rss_peak_bytes": 2308755456,
+      "errors": []
+    },
+    {
+      "wall_s": 4.040230762999954,
+      "status": "success",
+      "pages": 5,
+      "timings": {
+        "pipeline_total": {
+          "total_s": 4.032685935000018,
+          "count": 1,
+          "scope": "document"
+        },
+        "page_parse": {
+          "total_s": 0.04041924300008759,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout": {
+          "total_s": 3.9411626510000133,
+          "count": 2,
+          "scope": "page"
+        },
+        "ocr": {
+          "total_s": 0.02022033400021428,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout_postprocess": {
+          "total_s": 0.016113813999709237,
+          "count": 5,
+          "scope": "page"
+        },
+        "table_structure": {
+          "total_s": 0.0001836779999848659,
+          "count": 5,
+          "scope": "page"
+        },
+        "page_assemble": {
+          "total_s": 0.0009655779997501668,
+          "count": 5,
+          "scope": "page"
+        },
+        "doc_assemble": {
+          "total_s": 0.013078344000177822,
+          "count": 1,
+          "scope": "document"
+        },
+        "reading_order": {
+          "total_s": 0.012627429000076518,
+          "count": 1,
+          "scope": "document"
+        },
+        "doc_enrich": {
+          "total_s": 0.00031145399998422363,
+          "count": 1,
+          "scope": "document"
+        }
+      },
+      "rss_peak_bytes": 2308931584,
+      "errors": []
+    },
+    {
+      "wall_s": 3.539079276000166,
+      "status": "success",
+      "pages": 5,
+      "timings": {
+        "pipeline_total": {
+          "total_s": 3.5315632780000215,
+          "count": 1,
+          "scope": "document"
+        },
+        "page_parse": {
+          "total_s": 0.04048423700010062,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout": {
+          "total_s": 3.438358917000187,
+          "count": 2,
+          "scope": "page"
+        },
+        "ocr": {
+          "total_s": 0.02592598199976237,
+          "count": 5,
+          "scope": "page"
+        },
+        "layout_postprocess": {
+          "total_s": 0.014133650000303533,
+          "count": 5,
+          "scope": "page"
+        },
+        "table_structure": {
+          "total_s": 0.00016280799991363892,
+          "count": 5,
+          "scope": "page"
+        },
+        "page_assemble": {
+          "total_s": 0.0007412620000195602,
+          "count": 5,
+          "scope": "page"
+        },
+        "doc_assemble": {
+          "total_s": 0.012134964999859221,
+          "count": 1,
+          "scope": "document"
+        },
+        "reading_order": {
+          "total_s": 0.011731519000022672,
+          "count": 1,
+          "scope": "document"
+        },
+        "doc_enrich": {
+          "total_s": 0.0003319899999496556,
+          "count": 1,
+          "scope": "document"
+        }
+      },
+      "rss_peak_bytes": 2313691136,
+      "errors": []
+    }
+  ],
+  "rss_peak_by_phase_bytes": {
+    "startup": 19935232,
+    "import": 624705536,
+    "init": 1499398144,
+    "cold_convert": 2070106112,
+    "cold_convert:done": 1621458944,
+    "warmup0": 2095566848,
+    "warmup0:done": 1857912832,
+    "run0": 2298171392,
+    "run0:done": 1885671424,
+    "run1": 2271518720,
+    "run1:done": 1888833536,
+    "run2": 2308755456,
+    "run2:done": 1890525184,
+    "run3": 2308931584,
+    "run3:done": 1892810752,
+    "run4": 2313691136,
+    "run4:done": 1894506496
+  },
+  "process_peak_rss_os_bytes": 2314076160,
+  "outputs": {
+    "md": "multi_page.ocr-on.md",
+    "compact_md": "multi_page.ocr-on.compact.md",
+    "json": "multi_page.ocr-on.json"
+  }
+}
