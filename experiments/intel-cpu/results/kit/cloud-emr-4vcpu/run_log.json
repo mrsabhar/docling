@@ -1,0 +1,14 @@
+[
+  {
+    "experiment": "B1-layout-onnxruntime",
+    "label": "cloud-emr-4vcpu-default",
+    "exit_code": 0,
+    "seconds": 447.45626616477966,
+    "worker_args": [
+      "--layout-engine",
+      "onnxruntime"
+    ],
+    "env": {},
+    "affinity": null
+  }
+]
