@@ -78,5 +78,17 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "T2-tableformer-v2",
+    "label": "cloud-emr-4vcpu-default",
+    "exit_code": 0,
+    "seconds": 449.0240743160248,
+    "worker_args": [
+      "--table-model",
+      "v2"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
