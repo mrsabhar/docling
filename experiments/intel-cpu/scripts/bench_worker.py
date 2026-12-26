@@ -104,7 +104,9 @@ def build_converter(args: argparse.Namespace):
     opts.do_table_structure = True
     opts.table_structure_options.do_cell_matching = True
     if args.ocr_engine == "rapidocr":
-        opts.ocr_options = RapidOcrOptions(backend=args.ocr_backend)
+        opts.ocr_options = RapidOcrOptions(
+            backend=args.ocr_backend, rapidocr_params=parse_params(args.rapidocr_param)
+        )
     else:
         opts.ocr_options = OcrAutoOptions()
     if args.layout_engine != "transformers":
@@ -119,6 +121,25 @@ def build_converter(args: argparse.Namespace):
         format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)}
     )
     return converter, opts
+
+
+def parse_params(items: list[str]) -> dict[str, Any]:
+    """KEY=VALUE strings to a dict; numbers and true/false/null are converted."""
+    params: dict[str, Any] = {}
+    for item in items:
+        key, _, raw = item.partition("=")
+        value: Any = raw
+        if raw.lower() in ("true", "false"):
+            value = raw.lower() == "true"
+        elif raw.lower() in ("none", "null"):
+            value = None
+        else:
+            try:
+                value = int(raw)
+            except ValueError:
+                pass
+        params[key] = value
+    return params
 
 
 def build_layout_options(args: argparse.Namespace):
@@ -136,6 +157,7 @@ def build_layout_options(args: argparse.Namespace):
             performance_hint=args.ov_hint,
             num_streams=args.ov_streams,
             cache_dir=args.ov_cache_dir,
+            inference_precision=None if args.ov_precision == "default" else args.ov_precision,
         )
     return LayoutObjectDetectionOptions.from_preset(
         "layout_heron_default", engine_options=engine_options
@@ -210,6 +232,20 @@ def main() -> None:
         help="OpenVINO PERFORMANCE_HINT (layout engine openvino)",
     )
     parser.add_argument("--ov-streams", type=int, help="OpenVINO NUM_STREAMS")
+    parser.add_argument(
+        "--ov-precision",
+        choices=["f32", "bf16", "f16", "default"],
+        default="f32",
+        help="OpenVINO INFERENCE_PRECISION_HINT; 'default' keeps the device default "
+        "(bf16 on CPUs with AMX / AVX-512 BF16)",
+    )
+    parser.add_argument(
+        "--rapidocr-param",
+        action="append",
+        default=[],
+        metavar="KEY=VALUE",
+        help="extra RapidOCR parameter, e.g. EngineConfig.openvino.performance_hint=LATENCY",
+    )
     parser.add_argument(
         "--ov-cache-dir", type=Path, help="OpenVINO compiled-model cache folder"
     )
@@ -293,6 +329,10 @@ def main() -> None:
             "ocr_backend": args.ocr_backend if args.ocr_engine == "rapidocr" else None,
             "layout_engine": args.layout_engine,
             "ov_hint": args.ov_hint if args.layout_engine == "openvino" else None,
+            "ov_precision": args.ov_precision
+            if args.layout_engine == "openvino"
+            else None,
+            "rapidocr_params": parse_params(args.rapidocr_param),
             "ov_streams": args.ov_streams,
             "ov_cache_dir": str(args.ov_cache_dir) if args.ov_cache_dir else None,
             "layout_batch_size": opts.layout_batch_size,

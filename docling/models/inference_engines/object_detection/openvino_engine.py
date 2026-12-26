@@ -84,6 +84,8 @@ class OpenVinoObjectDetectionEngine(HfObjectDetectionEngineBase):
             config["NUM_STREAMS"] = self.options.num_streams
         if self.options.cache_dir is not None:
             config["CACHE_DIR"] = str(self.options.cache_dir)
+        if self.options.inference_precision is not None:
+            config["INFERENCE_PRECISION_HINT"] = self.options.inference_precision
         return config
 
     def initialize(self) -> None:

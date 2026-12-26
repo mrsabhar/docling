@@ -69,7 +69,19 @@ def test_openvino_matches_onnxruntime_on_heron():
     reference = outputs[ObjectDetectionEngineType.ONNXRUNTIME]
     candidate = outputs[ObjectDetectionEngineType.OPENVINO]
     assert reference.label_ids
-    assert candidate.label_ids == reference.label_ids
-    assert candidate.scores == pytest.approx(reference.scores, abs=1e-3)
-    for got, expected in zip(candidate.bboxes, reference.bboxes):
-        assert got == pytest.approx(expected, abs=1.0)
+
+    # Detections with equal scores can come out in either order, so compare
+    # them sorted by label and box position.
+    def detections(output):
+        return sorted(
+            zip(output.label_ids, output.scores, output.bboxes),
+            key=lambda det: (det[0], round(det[2][0]), round(det[2][1])),
+        )
+
+    got_dets, expected_dets = detections(candidate), detections(reference)
+    assert [d[0] for d in got_dets] == [d[0] for d in expected_dets]
+    for (_, got_score, got_box), (_, exp_score, exp_box) in zip(
+        got_dets, expected_dets
+    ):
+        assert got_score == pytest.approx(exp_score, abs=1e-3)
+        assert got_box == pytest.approx(exp_box, abs=1.0)

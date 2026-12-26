@@ -88,6 +88,15 @@ class OpenVinoObjectDetectionEngineOptions(BaseObjectDetectionEngineOptions):
         description="Folder for the OpenVINO compiled-model cache. None disables it.",
     )
 
+    inference_precision: Optional[Literal["f32", "bf16", "f16"]] = Field(
+        default="f32",
+        description=(
+            "OpenVINO INFERENCE_PRECISION_HINT. The default f32 gives the same "
+            "output on every CPU. None keeps the device default, which is bf16 "
+            "on CPUs with AMX or AVX-512 BF16 and can change detections."
+        ),
+    )
+
 
 class TransformersObjectDetectionEngineOptions(BaseObjectDetectionEngineOptions):
     """Runtime configuration for Transformers-based object-detection models."""
