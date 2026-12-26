@@ -66,5 +66,17 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "T1-table-fast",
+    "label": "cloud-emr-4vcpu-default",
+    "exit_code": 0,
+    "seconds": 379.3108940124512,
+    "worker_args": [
+      "--table-mode",
+      "fast"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
