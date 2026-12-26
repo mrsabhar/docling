@@ -265,6 +265,12 @@ def main() -> None:
     )
     parser.add_argument("--table-model", choices=["v1", "v2"], default="v1")
     parser.add_argument(
+        "--tf-threads",
+        type=int,
+        default=None,
+        help="experiment: torch threads after init (affects TableFormer, and torch layout)",
+    )
+    parser.add_argument(
         "--tf-decoder",
         choices=["original", "torch-kv", "openvino"],
         default="original",
@@ -315,6 +321,11 @@ def main() -> None:
             args.tf_decoder,
             num_threads=opts.accelerator_options.num_threads,
         )
+    if args.tf_threads is not None:
+        import torch
+
+        # Process-wide: with an OpenVINO layout engine only TableFormer uses it.
+        torch.set_num_threads(args.tf_threads)
     t_init = time.perf_counter()
 
     source = args.doc if args.doc.is_absolute() else REPO_ROOT / args.doc
@@ -377,6 +388,7 @@ def main() -> None:
             "table_model": args.table_model,
             "tf_cached_cross_attn": args.tf_cached_cross_attn,
             "tf_decoder": args.tf_decoder,
+            "tf_threads": args.tf_threads,
             "table_mode": args.table_mode if args.table_model == "v1" else None,
             "ov_streams": args.ov_streams,
             "ov_cache_dir": str(args.ov_cache_dir) if args.ov_cache_dir else None,

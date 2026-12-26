@@ -1,0 +1,34 @@
+{
+  "resnet_encoder": {
+    "calls": 11,
+    "total_s": 0.9991285169980983,
+    "share_of_predict": 0.045760914363351834
+  },
+  "tag_encoder": {
+    "calls": 11,
+    "total_s": 2.0958521599995947,
+    "share_of_predict": 0.09599176640473167
+  },
+  "tag_decoder_step": {
+    "calls": 872,
+    "total_s": 15.005745608996222,
+    "share_of_predict": 0.6872755887647494
+  },
+  "tag_fc": {
+    "calls": 872,
+    "total_s": 0.022741583002243715,
+    "share_of_predict": 0.0010415833544411917
+  },
+  "bbox_decoder": {
+    "calls": 11,
+    "total_s": 2.64683850000074,
+    "share_of_predict": 0.12122739754848479
+  },
+  "predict_total": {
+    "calls": 11,
+    "total_s": 21.833665933001157,
+    "share_of_predict": 1.0
+  },
+  "_tables": 11,
+  "_steps_per_table": 79.27272727272727
+}

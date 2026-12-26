@@ -47,6 +47,7 @@ def main() -> None:
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--out", type=Path, default=None)
     parser.add_argument("--tf-cached-cross-attn", action="store_true")
+    parser.add_argument("--tf-decoder", choices=["original", "torch-kv", "openvino"], default="original")
     args = parser.parse_args()
 
     if args.tf_cached_cross_attn:
@@ -69,6 +70,10 @@ def main() -> None:
     converter.initialize_pipeline(InputFormat.PDF)
     pipeline = converter._get_pipeline(InputFormat.PDF)
     model = pipeline.table_model.tf_predictor._model
+    if args.tf_decoder != "original":
+        import tf_openvino
+
+        tf_openvino.install(model, args.tf_decoder, num_threads=args.threads)
     tag = model._tag_transformer
 
     acc: dict[str, list[float]] = defaultdict(list)
@@ -101,6 +106,8 @@ def main() -> None:
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
         name = "tableformer_profile" + ("-cached" if args.tf_cached_cross_attn else "")
+        if args.tf_decoder != "original":
+            name += f"-{args.tf_decoder}"
         (args.out / f"{name}.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8"
         )
