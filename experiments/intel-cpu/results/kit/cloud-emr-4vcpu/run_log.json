@@ -10,5 +10,19 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "B2-layout-openvino",
+    "label": "cloud-emr-4vcpu-f32",
+    "exit_code": 0,
+    "seconds": 405.18918466567993,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "f32"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
