@@ -1,0 +1,254 @@
+[
+  {
+    "doc_id": "2203.01017v2",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/2203.01017v2.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "2203.01017v2",
+    "ocr": "on",
+    "md": {
+      "exact": false,
+      "line_similarity": 0.9900990099009901,
+      "lines_expected": 404,
+      "lines_actual": 404,
+      "first_diff_line": 19
+    },
+    "json": {
+      "texts_expected": 2593,
+      "texts_actual": 2591,
+      "text_items_similarity": 0.8668981481481481,
+      "texts_equal": false,
+      "tables_expected": 6,
+      "tables_actual": 6,
+      "table_shapes_equal": true,
+      "table_cells_equal": false,
+      "pictures_expected": 15,
+      "pictures_actual": 15
+    }
+  },
+  {
+    "doc_id": "2206.01062",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/2206.01062.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "2206.01062",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 291,
+      "lines_actual": 291,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 512,
+      "texts_actual": 511,
+      "text_items_similarity": 0.9931573802541545,
+      "texts_equal": false,
+      "tables_expected": 5,
+      "tables_actual": 5,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 6,
+      "pictures_actual": 6
+    }
+  },
+  {
+    "doc_id": "multi_page",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/multi_page.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "multi_page",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 87,
+      "lines_actual": 87,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 53,
+      "texts_actual": 53,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 0,
+      "tables_actual": 0,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 0,
+      "pictures_actual": 0
+    }
+  },
+  {
+    "doc_id": "nemotron_multipage",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/nemotron_multipage.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "nemotron_multipage",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 1,
+      "lines_actual": 1,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 1,
+      "texts_actual": 1,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 0,
+      "tables_actual": 0,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 0,
+      "pictures_actual": 0
+    }
+  },
+  {
+    "doc_id": "newspaper-00",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/newspaper-00.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "newspaper-00",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 115,
+      "lines_actual": 115,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 55,
+      "texts_actual": 55,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 0,
+      "tables_actual": 0,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 10,
+      "pictures_actual": 10
+    }
+  },
+  {
+    "doc_id": "normal_4pages",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/normal_4pages.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "normal_4pages",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 168,
+      "lines_actual": 168,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 86,
+      "texts_actual": 85,
+      "text_items_similarity": 0.9824561403508771,
+      "texts_equal": false,
+      "tables_expected": 1,
+      "tables_actual": 1,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 3,
+      "pictures_actual": 3
+    }
+  },
+  {
+    "doc_id": "ocr_test",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/ocr_test.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "ocr_test",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 1,
+      "lines_actual": 1,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 1,
+      "texts_actual": 1,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 0,
+      "tables_actual": 0,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 0,
+      "pictures_actual": 0
+    }
+  },
+  {
+    "doc_id": "redp5110_sampled",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/redp5110_sampled.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "redp5110_sampled",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 399,
+      "lines_actual": 399,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 318,
+      "texts_actual": 315,
+      "text_items_similarity": 0.9889415481832543,
+      "texts_equal": false,
+      "tables_expected": 6,
+      "tables_actual": 6,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 17,
+      "pictures_actual": 17
+    }
+  },
+  {
+    "doc_id": "table_misidentified_as_form",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/C1-ocr-openvino/cloud-emr-4vcpu-default/outputs/table_misidentified_as_form.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "table_misidentified_as_form",
+    "ocr": "on",
+    "md": {
+      "exact": false,
+      "line_similarity": 0.9369369369369369,
+      "lines_expected": 111,
+      "lines_actual": 111,
+      "first_diff_line": 0
+    },
+    "json": {
+      "texts_expected": 52,
+      "texts_actual": 52,
+      "text_items_similarity": 0.8653846153846154,
+      "texts_equal": false,
+      "tables_expected": 3,
+      "tables_actual": 3,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 4,
+      "pictures_actual": 4
+    }
+  }
+]

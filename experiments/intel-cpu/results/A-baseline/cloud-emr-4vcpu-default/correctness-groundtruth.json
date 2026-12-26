@@ -20,8 +20,7 @@
       "table_cells_equal": true,
       "pictures_expected": 3,
       "pictures_actual": 3
-    },
-    "repo_check": []
+    }
   },
   {
     "doc_id": "multi_page",
@@ -44,8 +43,7 @@
       "table_cells_equal": true,
       "pictures_expected": 0,
       "pictures_actual": 0
-    },
-    "repo_check": []
+    }
   },
   {
     "doc_id": "2206.01062",
@@ -68,8 +66,7 @@
       "table_cells_equal": true,
       "pictures_expected": 6,
       "pictures_actual": 6
-    },
-    "repo_check": []
+    }
   },
   {
     "doc_id": "2203.01017v2",
@@ -92,8 +89,7 @@
       "table_cells_equal": true,
       "pictures_expected": 15,
       "pictures_actual": 15
-    },
-    "repo_check": []
+    }
   },
   {
     "doc_id": "redp5110_sampled",
@@ -116,8 +112,7 @@
       "table_cells_equal": true,
       "pictures_expected": 17,
       "pictures_actual": 17
-    },
-    "repo_check": []
+    }
   },
   {
     "doc_id": "table_misidentified_as_form",
@@ -140,8 +135,7 @@
       "table_cells_equal": true,
       "pictures_expected": 4,
       "pictures_actual": 4
-    },
-    "repo_check": []
+    }
   },
   {
     "doc_id": "newspaper-00",
@@ -164,7 +158,6 @@
       "table_cells_equal": true,
       "pictures_expected": 10,
       "pictures_actual": 10
-    },
-    "repo_check": []
+    }
   }
 ]

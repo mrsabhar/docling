@@ -118,5 +118,23 @@
       "OMP_WAIT_POLICY": "PASSIVE"
     },
     "affinity": null
+  },
+  {
+    "experiment": "OPT-combined",
+    "label": "cloud-emr-4vcpu-ov-layout-ov-ocr",
+    "exit_code": 0,
+    "seconds": 1271.6603329181671,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "f32",
+      "--ocr-backend",
+      "openvino",
+      "--ov-cache-dir",
+      "/home/user/docling/experiments/intel-cpu/.cache/cloud-emr-4vcpu/ov-cache"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
