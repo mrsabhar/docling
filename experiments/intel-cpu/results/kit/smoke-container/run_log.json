@@ -1,0 +1,97 @@
+[
+  {
+    "experiment": "A-baseline",
+    "label": "smoke-container-default",
+    "exit_code": 0,
+    "seconds": 178.79824542999268,
+    "worker_args": [],
+    "env": {},
+    "affinity": null
+  },
+  {
+    "experiment": "B1-layout-onnxruntime",
+    "label": "smoke-container-default",
+    "exit_code": 0,
+    "seconds": 36.02426242828369,
+    "worker_args": [
+      "--layout-engine",
+      "onnxruntime"
+    ],
+    "env": {},
+    "affinity": null
+  },
+  {
+    "experiment": "B2-layout-openvino",
+    "label": "smoke-container-f32",
+    "exit_code": 0,
+    "seconds": 35.47821235656738,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "f32"
+    ],
+    "env": {},
+    "affinity": null
+  },
+  {
+    "experiment": "B2-layout-openvino",
+    "label": "smoke-container-f32-cache",
+    "exit_code": 0,
+    "seconds": 31.64983057975769,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "f32",
+      "--ov-cache-dir",
+      "/home/user/docling/experiments/intel-cpu/.cache/smoke-container/ov-cache"
+    ],
+    "env": {},
+    "affinity": null
+  },
+  {
+    "experiment": "B2-layout-openvino",
+    "label": "smoke-container-device-default-precision",
+    "exit_code": 0,
+    "seconds": 26.726774215698242,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "default"
+    ],
+    "env": {},
+    "affinity": null
+  },
+  {
+    "experiment": "C1-ocr-openvino",
+    "label": "smoke-container-default",
+    "exit_code": 0,
+    "seconds": 51.82780957221985,
+    "worker_args": [
+      "--ocr-backend",
+      "openvino"
+    ],
+    "env": {},
+    "affinity": null
+  },
+  {
+    "experiment": "OPT-combined",
+    "label": "smoke-container-ov-layout-ov-ocr",
+    "exit_code": 0,
+    "seconds": 88.6841070652008,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "f32",
+      "--ocr-backend",
+      "openvino",
+      "--ov-cache-dir",
+      "/home/user/docling/experiments/intel-cpu/.cache/smoke-container/ov-cache"
+    ],
+    "env": {},
+    "affinity": null
+  }
+]

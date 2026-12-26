@@ -1,0 +1,55 @@
+[
+  {
+    "doc_id": "normal_4pages",
+    "ocr": "off",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 168,
+      "lines_actual": 168,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 83,
+      "texts_actual": 83,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 1,
+      "tables_actual": 1,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 3,
+      "pictures_actual": 3
+    }
+  },
+  {
+    "doc_id": "multi_page",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/A-baseline/smoke-container-default/outputs/multi_page.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "2206.01062",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/A-baseline/smoke-container-default/outputs/2206.01062.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "2203.01017v2",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/A-baseline/smoke-container-default/outputs/2203.01017v2.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "redp5110_sampled",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/A-baseline/smoke-container-default/outputs/redp5110_sampled.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "table_misidentified_as_form",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/A-baseline/smoke-container-default/outputs/table_misidentified_as_form.ocr-off.compact.md"
+  },
+  {
+    "doc_id": "newspaper-00",
+    "ocr": "off",
+    "missing_output": "/home/user/docling/experiments/intel-cpu/results/A-baseline/smoke-container-default/outputs/newspaper-00.ocr-off.compact.md"
+  }
+]

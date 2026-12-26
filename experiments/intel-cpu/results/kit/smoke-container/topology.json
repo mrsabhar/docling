@@ -1,0 +1,13 @@
+{
+  "logical_cpus": 4,
+  "physical_cores": 4,
+  "hybrid": false,
+  "pcore_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "pcores": 4,
+  "cpu_vendor": "intel"
+}

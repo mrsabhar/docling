@@ -107,6 +107,12 @@ opts.layout_options = LayoutObjectDetectionOptions.from_preset(
 )
 ```
 
+The OpenVINO layout engine is limited to Intel CPUs
+(`intel_cpu_only=True`, the default). On an AMD or ARM CPU the same request
+runs on ONNX Runtime with the same ONNX model, so other machines keep the
+upstream behavior. Set `intel_cpu_only=False` to use OpenVINO on any CPU.
+The default layout engine (`transformers`) does not change on any machine.
+
 `inference_precision=None` lets OpenVINO choose. On CPUs with AMX or
 AVX-512 BF16 (Xeon Sapphire Rapids and later) it chooses BF16: 4.5x faster
 layout here, but 6 of 9 documents gave different Markdown. Use it only after

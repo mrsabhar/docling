@@ -1,0 +1,118 @@
+{
+  "documents": [
+    {
+      "doc_id": "normal_4pages",
+      "ocr": "off",
+      "pages": 4,
+      "status": [
+        "success"
+      ],
+      "cold_total_s": 8.174957095000082,
+      "cold_import_s": 1.7557868280000548,
+      "cold_init_pipeline_s": 4.723196490999953,
+      "cold_first_convert_s": 1.6956153980000863,
+      "warm_runs": 3,
+      "warm_median_s": 1.3664876399999457,
+      "warm_p95_s": 1.5221529099000122,
+      "warm_min_s": 1.2964555180000161,
+      "warm_max_s": 1.5394490510000196,
+      "pages_per_s": 2.927212718879886,
+      "rss_peak_cold_mib": 1899.6171875,
+      "rss_peak_warm_mib": 2065.8828125,
+      "rss_peak_os_mib": 2084.25,
+      "pipeline_total_s": 1.3556260889999976,
+      "stages_s": {
+        "parse": 0.04203083099992,
+        "layout": 0.47492380699986825,
+        "layout_postprocess": 0.02237699700003759,
+        "ocr": 0.0,
+        "table": 0.738892250000049,
+        "page_assemble": 0.0010982149998426394,
+        "reading_order": 0.02367074100004629,
+        "doc_assemble": 0.02431947599995965
+      },
+      "stage_sum_s": 1.3036415759996771,
+      "num_threads": 4,
+      "torch_threads": {
+        "intra_op": 4,
+        "inter_op": 4
+      },
+      "thread_env": {}
+    },
+    {
+      "doc_id": "ocr_test",
+      "ocr": "off",
+      "pages": 1,
+      "status": [
+        "success"
+      ],
+      "cold_total_s": 7.396335741999906,
+      "cold_import_s": 1.9349886059999335,
+      "cold_init_pipeline_s": 5.089174911999976,
+      "cold_first_convert_s": 0.3717030390000673,
+      "warm_runs": 3,
+      "warm_median_s": 0.20673678999992262,
+      "warm_p95_s": 0.2157853216000035,
+      "warm_min_s": 0.2003114619999451,
+      "warm_max_s": 0.21679071400001249,
+      "pages_per_s": 4.837068428896348,
+      "rss_peak_cold_mib": 1624.93359375,
+      "rss_peak_warm_mib": 1672.48046875,
+      "rss_peak_os_mib": 1682.19140625,
+      "pipeline_total_s": 0.1976838079999652,
+      "stages_s": {
+        "parse": 0.002286172000026454,
+        "layout": 0.11498027699997238,
+        "layout_postprocess": 0.00032435700006772095,
+        "ocr": 0.0,
+        "table": 1.9735000023501925e-05,
+        "page_assemble": 2.636399995026295e-05,
+        "reading_order": 0.00029172500001095614,
+        "doc_assemble": 0.0006120909999935975
+      },
+      "stage_sum_s": 0.11824899600003391,
+      "num_threads": 4,
+      "torch_threads": {
+        "intra_op": 4,
+        "inter_op": 4
+      },
+      "thread_env": {}
+    }
+  ],
+  "corpus": {
+    "off": {
+      "documents": 2,
+      "pages": 5,
+      "sum_warm_median_s": 1.5732244299998683,
+      "corpus_pages_per_s": 3.1781860900802426,
+      "stage_totals_s": {
+        "parse": 0.04431700299994645,
+        "layout": 0.5899040839998406,
+        "layout_postprocess": 0.02270135400010531,
+        "ocr": 0.0,
+        "table": 0.7389119850000725,
+        "page_assemble": 0.0011245789997929023,
+        "reading_order": 0.023962466000057248,
+        "doc_assemble": 0.024931566999953247
+      },
+      "stage_share": {
+        "table": 0.5196686718028416,
+        "layout": 0.4148730539581639,
+        "parse": 0.031167660769858076,
+        "doc_assemble": 0.017534096850287235,
+        "layout_postprocess": 0.015965612577470503,
+        "page_assemble": 0.0007909040413787418,
+        "ocr": 0.0
+      },
+      "bottleneck_ranking": [
+        "table",
+        "layout",
+        "parse",
+        "doc_assemble",
+        "layout_postprocess",
+        "page_assemble",
+        "ocr"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+doc_id,ocr,stage,median_s
+normal_4pages,off,parse,0.052700
+normal_4pages,off,layout,1.461900
+normal_4pages,off,layout_postprocess,0.020228
+normal_4pages,off,ocr,0.000000
+normal_4pages,off,table,0.786188
+normal_4pages,off,page_assemble,0.001157
+normal_4pages,off,reading_order,0.025943
+normal_4pages,off,doc_assemble,0.026570
+ocr_test,off,parse,0.002483
+ocr_test,off,layout,0.370177
+ocr_test,off,layout_postprocess,0.000377
+ocr_test,off,ocr,0.000000
+ocr_test,off,table,0.000022
+ocr_test,off,page_assemble,0.000035
+ocr_test,off,reading_order,0.000307
+ocr_test,off,doc_assemble,0.000670

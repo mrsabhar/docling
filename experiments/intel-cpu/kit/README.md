@@ -25,6 +25,13 @@ desktops, servers), on Windows or Linux.
 | D2-omp-passive | `OMP_WAIT_POLICY=PASSIVE` | no |
 | OPT-combined | OpenVINO layout + OpenVINO OCR + model cache, OCR off and on | yes, this branch |
 
+Entries that need OpenVINO or P-core pinning are marked `intel_only` in
+`config/matrix.json`. The kit reads the CPU vendor (`cpu_vendor()` in
+`docling/utils/accelerator_utils.py`, same code on Linux, Windows and macOS).
+On AMD, ARM or other CPUs it skips those entries and runs only the
+vendor-neutral ones (baseline, ONNX Runtime layout, table and thread options),
+and `topology.json` records the vendor.
+
 After the matrix: correctness of every entry against this machine's
 A-baseline outputs, correctness of A against the repo ground truth, the
 roofline measurement (`scripts/roofline.py`), and a comparison table

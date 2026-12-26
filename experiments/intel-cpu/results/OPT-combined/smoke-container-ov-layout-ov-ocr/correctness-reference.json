@@ -1,0 +1,94 @@
+[
+  {
+    "doc_id": "normal_4pages",
+    "ocr": "off",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 168,
+      "lines_actual": 168,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 83,
+      "texts_actual": 83,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 1,
+      "tables_actual": 1,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 3,
+      "pictures_actual": 3
+    }
+  },
+  {
+    "doc_id": "normal_4pages",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 168,
+      "lines_actual": 168,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 86,
+      "texts_actual": 85,
+      "text_items_similarity": 0.9824561403508771,
+      "texts_equal": false,
+      "tables_expected": 1,
+      "tables_actual": 1,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 3,
+      "pictures_actual": 3
+    }
+  },
+  {
+    "doc_id": "ocr_test",
+    "ocr": "off",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 0,
+      "lines_actual": 0,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 0,
+      "texts_actual": 0,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 0,
+      "tables_actual": 0,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 0,
+      "pictures_actual": 0
+    }
+  },
+  {
+    "doc_id": "ocr_test",
+    "ocr": "on",
+    "md": {
+      "exact": true,
+      "line_similarity": 1.0,
+      "lines_expected": 1,
+      "lines_actual": 1,
+      "first_diff_line": null
+    },
+    "json": {
+      "texts_expected": 1,
+      "texts_actual": 1,
+      "text_items_similarity": 1.0,
+      "texts_equal": true,
+      "tables_expected": 0,
+      "tables_actual": 0,
+      "table_shapes_equal": true,
+      "table_cells_equal": true,
+      "pictures_expected": 0,
+      "pictures_actual": 0
+    }
+  }
+]
