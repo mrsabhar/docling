@@ -1,0 +1,70 @@
+{
+  "preset": "granite_docling_v2_500m",
+  "dtype": "float32",
+  "num_threads": 4,
+  "torch": "2.16.0+cu132",
+  "torch_threads": 4,
+  "cpu_capability": "AVX512",
+  "import_s": 2.527841007999996,
+  "pages": "1-1",
+  "thread_env": {
+    "OMP_NUM_THREADS": null,
+    "OMP_PROC_BIND": null,
+    "OMP_PLACES": null,
+    "OMP_WAIT_POLICY": null,
+    "MKL_NUM_THREADS": null,
+    "MKL_DYNAMIC": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "NUMEXPR_NUM_THREADS": null,
+    "KMP_AFFINITY": null,
+    "KMP_BLOCKTIME": null,
+    "KMP_HW_SUBSET": null,
+    "DNNL_MAX_CPU_ISA": null,
+    "ONEDNN_MAX_CPU_ISA": null,
+    "ORT_NUM_THREADS": null,
+    "OV_CPU_THREADS_NUM": null,
+    "TBB_NUM_THREADS": null,
+    "TORCH_NUM_THREADS": null,
+    "DOCLING_NUM_THREADS": null,
+    "DOCLING_DEVICE": null,
+    "DOCLING_PERF_PAGE_BATCH_SIZE": null,
+    "DOCLING_PERF_DOC_BATCH_SIZE": null,
+    "DOCLING_PERF_DOC_BATCH_CONCURRENCY": null,
+    "CUDA_VISIBLE_DEVICES": null
+  },
+  "documents": [
+    {
+      "doc_id": "2206.01062",
+      "runs": [
+        {
+          "kind": "cold",
+          "wall_s": 65.88696073700066,
+          "pages": 1,
+          "status": "success",
+          "timings": {
+            "pipeline_total": 60.781186452999464,
+            "page_init": 5.841799975314643e-05,
+            "vlm_convert": 60.554321708000316,
+            "doc_enrich": 0.00013906499953009188
+          },
+          "rss_mib": 3218.8515625
+        },
+        {
+          "kind": "warm",
+          "wall_s": 64.25747591600066,
+          "pages": 1,
+          "status": "success",
+          "timings": {
+            "pipeline_total": 64.24139487000048,
+            "page_init": 4.631600040738704e-05,
+            "vlm_convert": 63.992972822999945,
+            "doc_enrich": 0.00017892000050778734
+          },
+          "rss_mib": 3304.42578125
+        }
+      ],
+      "md": "2206.01062.p1-1.granite_docling_v2_500m.float32.md"
+    }
+  ],
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]"
+}
