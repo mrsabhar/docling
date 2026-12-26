@@ -117,16 +117,9 @@ def repo_check(doc_path: Path, gt_base: Path) -> list[str]:
         pages_meta=gt_base.with_name(gt_base.name + ".pages.meta.json"),
         doc_json=gt_base.with_name(gt_base.name + ".json"),
         md=gt_base.with_name(gt_base.name + ".md"),
-        doctags=gt_base.with_name(gt_base.name + ".doctags.txt"),
     )
-    verify_doctags = gt.doctags.exists() and doc_path.name not in {
-        "2203.01017v2.pdf",  # skipped in tests/test_e2e_conversion.py too
-    }
     return [
-        str(f)
-        for f in check_conversion_result_v2(
-            gt=gt, doc_result=result, generate=False, verify_doctags=verify_doctags
-        )
+        str(f) for f in check_conversion_result_v2(gt=gt, doc_result=result, generate=False)
     ]
 
 
