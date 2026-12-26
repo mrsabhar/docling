@@ -87,6 +87,10 @@ def os_peak_rss_bytes() -> int | None:
 
 
 def build_converter(args: argparse.Namespace):
+    if args.tf_cached_cross_attn:
+        import tf_fast_decoder
+
+        tf_fast_decoder.apply()
     from docling.datamodel.accelerator_options import AcceleratorOptions
     from docling.datamodel.base_models import InputFormat
     from docling.datamodel.pipeline_options import (
@@ -261,6 +265,11 @@ def main() -> None:
     )
     parser.add_argument("--table-model", choices=["v1", "v2"], default="v1")
     parser.add_argument(
+        "--tf-cached-cross-attn",
+        action="store_true",
+        help="experiment: TableFormer v1 decoder computes memory keys/values once per table",
+    )
+    parser.add_argument(
         "--table-mode",
         choices=["accurate", "fast"],
         default="accurate",
@@ -351,6 +360,7 @@ def main() -> None:
             else None,
             "rapidocr_params": parse_params(args.rapidocr_param),
             "table_model": args.table_model,
+            "tf_cached_cross_attn": args.tf_cached_cross_attn,
             "table_mode": args.table_mode if args.table_model == "v1" else None,
             "ov_streams": args.ov_streams,
             "ov_cache_dir": str(args.ov_cache_dir) if args.ov_cache_dir else None,
