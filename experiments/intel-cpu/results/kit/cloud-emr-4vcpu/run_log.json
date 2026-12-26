@@ -90,5 +90,17 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "D1-threads",
+    "label": "cloud-emr-4vcpu-all-cores",
+    "exit_code": 0,
+    "seconds": 467.8154718875885,
+    "worker_args": [
+      "--num-threads",
+      "4"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
