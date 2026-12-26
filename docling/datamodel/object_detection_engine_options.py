@@ -88,6 +88,14 @@ class OpenVinoObjectDetectionEngineOptions(BaseObjectDetectionEngineOptions):
         description="Folder for the OpenVINO compiled-model cache. None disables it.",
     )
 
+    intel_cpu_only: bool = Field(
+        default=True,
+        description=(
+            "Use OpenVINO only on Intel CPUs. On other CPUs (AMD, ARM) the "
+            "layout runs on ONNX Runtime with the same ONNX model instead. "
+            "Set False to use OpenVINO on any CPU."
+        ),
+    )
     inference_precision: Optional[Literal["f32", "bf16", "f16"]] = Field(
         default="f32",
         description=(

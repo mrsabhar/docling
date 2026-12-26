@@ -1,5 +1,5 @@
 {
-  "description": "Experiment matrix run by kit/run_all.py. Thread placeholders: {all} = physical cores, {pcores} = P-core count (hybrid CPUs; equals {all} elsewhere). 'affinity': 'pcores' pins the run to P-cores.",
+  "description": "Experiment matrix run by kit/run_all.py. Thread placeholders: {all} = physical cores, {pcores} = P-core count (hybrid CPUs; equals {all} elsewhere). 'affinity': 'pcores' pins the run to P-cores. 'intel_only': true entries run only on Intel CPUs (OpenVINO, P-core pinning); other CPUs skip them and run the vendor-neutral entries.",
   "entries": [
     {
       "experiment": "A-baseline",
@@ -39,7 +39,8 @@
         "f32"
       ],
       "env": {},
-      "notes": "Heron ONNX export on OpenVINO CPU, FP32."
+      "notes": "Heron ONNX export on OpenVINO CPU, FP32.",
+      "intel_only": true
     },
     {
       "experiment": "B2-layout-openvino",
@@ -56,7 +57,8 @@
         "{cache}/ov-cache"
       ],
       "env": {},
-      "notes": "Same with the OpenVINO compiled-model cache (cold start)."
+      "notes": "Same with the OpenVINO compiled-model cache (cold start).",
+      "intel_only": true
     },
     {
       "experiment": "B2-layout-openvino",
@@ -75,7 +77,8 @@
         "amx_bf16",
         "avx512_bf16"
       ],
-      "notes": "Device default precision (bf16 on AMX / AVX-512 BF16 CPUs). Skipped on CPUs without BF16 hardware."
+      "notes": "Device default precision (bf16 on AMX / AVX-512 BF16 CPUs). Skipped on CPUs without BF16 hardware.",
+      "intel_only": true
     },
     {
       "experiment": "C1-ocr-openvino",
@@ -88,7 +91,8 @@
         "openvino"
       ],
       "env": {},
-      "notes": "RapidOCR on OpenVINO. No Docling code change."
+      "notes": "RapidOCR on OpenVINO. No Docling code change.",
+      "intel_only": true
     },
     {
       "experiment": "T1-table-fast",
@@ -142,7 +146,8 @@
       "env": {},
       "affinity": "pcores",
       "hybrid_only": true,
-      "notes": "Hybrid CPUs only: num_threads = P-cores, process pinned to P-cores."
+      "notes": "Hybrid CPUs only: num_threads = P-cores, process pinned to P-cores.",
+      "intel_only": true
     },
     {
       "experiment": "D2-omp-passive",
@@ -175,7 +180,8 @@
       ],
       "env": {},
       "full_runs": true,
-      "notes": "Combined user-available optimized path: OpenVINO layout (FP32) + RapidOCR OpenVINO + compiled-model cache."
+      "notes": "Combined user-available optimized path: OpenVINO layout (FP32) + RapidOCR OpenVINO + compiled-model cache.",
+      "intel_only": true
     }
   ]
 }

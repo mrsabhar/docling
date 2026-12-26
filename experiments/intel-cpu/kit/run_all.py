@@ -82,6 +82,9 @@ def main() -> int:
     label = args.label or machine_tag()
     py = sys.executable
     topo = core_topology()
+    from docling.utils.accelerator_utils import cpu_vendor
+
+    topo["cpu_vendor"] = cpu_vendor()
     cache = EXP_DIR / ".cache" / label
     mapping = {
         "all": str(topo["physical_cores"]),
@@ -104,7 +107,9 @@ def main() -> int:
             continue
         sub_label = f"{label}-{entry['suffix']}"
         reason = None
-        if entry.get("hybrid_only") and not topo["hybrid"]:
+        if entry.get("intel_only") and topo["cpu_vendor"] != "intel":
+            reason = f"Intel-only entry; this CPU is '{topo['cpu_vendor']}'"
+        elif entry.get("hybrid_only") and not topo["hybrid"]:
             reason = "not a hybrid CPU"
         elif entry.get("only_if_isa") and not cpu_has(entry["only_if_isa"]):
             reason = f"CPU has none of {entry['only_if_isa']}"

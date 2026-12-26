@@ -1,7 +1,11 @@
 # SPDX-FileCopyrightText: The Docling Contributors
 # SPDX-License-Identifier: MIT
 
+import functools
 import logging
+import platform
+import sys
+from pathlib import Path
 from typing import List, Optional
 
 from docling.datamodel.accelerator_options import AcceleratorDevice
@@ -135,3 +139,53 @@ def decide_device(
 
     _log.info("Accelerator device: '%s'", device)
     return device
+
+
+_X86_MACHINES = frozenset({"x86_64", "amd64", "i386", "i686", "x86"})
+
+
+def _vendor_from_id(vendor_id: str) -> str:
+    """Map a CPUID vendor string to 'intel', 'amd' or 'other'."""
+    if "GenuineIntel" in vendor_id:
+        return "intel"
+    if "AuthenticAMD" in vendor_id or "HygonGenuine" in vendor_id:
+        return "amd"
+    return "other"
+
+
+@functools.cache
+def cpu_vendor() -> str:
+    """Return the CPU vendor of this machine: 'intel', 'amd' or 'other'.
+
+    Works on Linux, Windows and macOS without an external program. CPUs that
+    are not x86 (ARM, Apple Silicon, RISC-V) are 'other'.
+    """
+    if platform.machine().lower() not in _X86_MACHINES:
+        return "other"
+    if sys.platform == "darwin":
+        return "intel"  # every x86 Mac has an Intel CPU
+    vendor_id = ""
+    if sys.platform.startswith("linux"):
+        cpuinfo = Path("/proc/cpuinfo")
+        if cpuinfo.is_file():
+            for line in cpuinfo.read_text(
+                encoding="utf-8", errors="replace"
+            ).splitlines():
+                if line.startswith("vendor_id"):
+                    vendor_id = line.partition(":")[2].strip()
+                    break
+    elif sys.platform == "win32":
+        import winreg
+
+        try:
+            with winreg.OpenKey(
+                winreg.HKEY_LOCAL_MACHINE,
+                r"HARDWARE\DESCRIPTION\System\CentralProcessor\0",
+            ) as key:
+                vendor_id = str(winreg.QueryValueEx(key, "VendorIdentifier")[0])
+        except OSError:
+            vendor_id = ""
+    if not vendor_id:
+        # Windows: PROCESSOR_IDENTIFIER ends with the vendor string.
+        vendor_id = platform.processor()
+    return _vendor_from_id(vendor_id)

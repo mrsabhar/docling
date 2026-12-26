@@ -15,6 +15,7 @@ from docling.models.inference_engines.object_detection.base import (
     BaseObjectDetectionEngineOptions,
     ObjectDetectionEngineType,
 )
+from docling.utils.accelerator_utils import cpu_vendor
 
 if TYPE_CHECKING:
     from docling.datamodel.stage_model_specs import (
@@ -71,6 +72,7 @@ def create_object_detection_engine(
 
     elif options.engine_type == ObjectDetectionEngineType.OPENVINO:
         from docling.datamodel.object_detection_engine_options import (
+            OnnxRuntimeObjectDetectionEngineOptions,
             OpenVinoObjectDetectionEngineOptions,
         )
         from docling.models.inference_engines.object_detection.openvino_engine import (
@@ -80,6 +82,28 @@ def create_object_detection_engine(
         if not isinstance(options, OpenVinoObjectDetectionEngineOptions):
             raise ValueError(
                 f"Expected OpenVinoObjectDetectionEngineOptions, got {type(options)}"
+            )
+
+        if (
+            options.intel_cpu_only
+            and options.device.upper().startswith("CPU")
+            and cpu_vendor() != "intel"
+        ):
+            _log.info(
+                "OpenVINO layout engine is limited to Intel CPUs "
+                "(intel_cpu_only=True); this CPU is '%s', so ONNX Runtime runs "
+                "the same ONNX model.",
+                cpu_vendor(),
+            )
+            return create_object_detection_engine(
+                options=OnnxRuntimeObjectDetectionEngineOptions(
+                    model_filename=options.model_filename,
+                    score_threshold=options.score_threshold,
+                ),
+                model_spec=model_spec,
+                enable_remote_services=enable_remote_services,
+                accelerator_options=accelerator_options,
+                artifacts_path=artifacts_path,
             )
 
         return OpenVinoObjectDetectionEngine(

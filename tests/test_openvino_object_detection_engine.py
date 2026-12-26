@@ -12,12 +12,19 @@ from docling.datamodel.object_detection_engine_options import (
 )
 from docling.datamodel.pipeline_options import LayoutObjectDetectionOptions
 from docling.datamodel.stage_model_specs import OBJECT_DETECTION_LAYOUT_HERON
+from docling.models.inference_engines.object_detection import factory
 from docling.models.inference_engines.object_detection.base import (
     ObjectDetectionEngineInput,
     ObjectDetectionEngineType,
 )
 from docling.models.inference_engines.object_detection.factory import (
     create_object_detection_engine,
+)
+from docling.models.inference_engines.object_detection.onnxruntime_engine import (
+    OnnxRuntimeObjectDetectionEngine,
+)
+from docling.models.inference_engines.object_detection.openvino_engine import (
+    OpenVinoObjectDetectionEngine,
 )
 
 
@@ -59,7 +66,8 @@ def test_openvino_matches_onnxruntime_on_heron():
     outputs = {}
     for options in (
         OnnxRuntimeObjectDetectionEngineOptions(),
-        OpenVinoObjectDetectionEngineOptions(),
+        # Compare OpenVINO numerics on any CPU, not only on Intel.
+        OpenVinoObjectDetectionEngineOptions(intel_cpu_only=False),
     ):
         engine = create_object_detection_engine(
             options=options,
@@ -88,3 +96,51 @@ def test_openvino_matches_onnxruntime_on_heron():
     ):
         assert got_score == pytest.approx(exp_score, abs=1e-3)
         assert got_box == pytest.approx(exp_box, abs=1.0)
+
+
+@pytest.mark.parametrize(
+    ("vendor", "options", "expected"),
+    [
+        (
+            "intel",
+            OpenVinoObjectDetectionEngineOptions(),
+            OpenVinoObjectDetectionEngine,
+        ),
+        (
+            "amd",
+            OpenVinoObjectDetectionEngineOptions(),
+            OnnxRuntimeObjectDetectionEngine,
+        ),
+        (
+            "other",
+            OpenVinoObjectDetectionEngineOptions(),
+            OnnxRuntimeObjectDetectionEngine,
+        ),
+        (
+            "amd",
+            OpenVinoObjectDetectionEngineOptions(intel_cpu_only=False),
+            OpenVinoObjectDetectionEngine,
+        ),
+        (
+            "amd",
+            OpenVinoObjectDetectionEngineOptions(device="GPU"),
+            OpenVinoObjectDetectionEngine,
+        ),
+    ],
+)
+def test_openvino_engine_runs_only_on_intel_cpus(
+    monkeypatch, vendor, options, expected
+):
+    """On a CPU that is not Intel, the OpenVINO request falls back to ONNX Runtime."""
+    monkeypatch.setattr(factory, "cpu_vendor", lambda: vendor)
+    options = options.model_copy(update={"score_threshold": 0.42})
+
+    engine = create_object_detection_engine(
+        options=options,
+        model_spec=OBJECT_DETECTION_LAYOUT_HERON.model_spec,
+        accelerator_options=AcceleratorOptions(device="cpu"),
+    )
+
+    assert type(engine) is expected
+    assert engine.options.score_threshold == 0.42
+    assert engine.options.model_filename == options.model_filename
