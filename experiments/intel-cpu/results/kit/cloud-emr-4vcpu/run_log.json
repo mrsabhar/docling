@@ -24,5 +24,21 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "B2-layout-openvino",
+    "label": "cloud-emr-4vcpu-f32-cache",
+    "exit_code": 0,
+    "seconds": 408.63524413108826,
+    "worker_args": [
+      "--layout-engine",
+      "openvino",
+      "--ov-precision",
+      "f32",
+      "--ov-cache-dir",
+      "/home/user/docling/experiments/intel-cpu/.cache/cloud-emr-4vcpu/ov-cache"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
