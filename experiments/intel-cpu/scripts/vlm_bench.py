@@ -53,7 +53,9 @@ def main() -> None:
     )
     pipeline_options = VlmPipelineOptions(
         vlm_options=vlm_options,
-        accelerator_options=AcceleratorOptions(device="cpu", num_threads=args.num_threads),
+        accelerator_options=AcceleratorOptions(
+            device="cpu", num_threads=args.num_threads
+        ),
     )
     converter = DocumentConverter(
         format_options={
@@ -80,9 +82,7 @@ def main() -> None:
                     "wall_s": wall,
                     "pages": len(res.pages),
                     "status": str(res.status.value),
-                    "timings": {
-                        k: float(sum(v.times)) for k, v in res.timings.items()
-                    },
+                    "timings": {k: float(sum(v.times)) for k, v in res.timings.items()},
                     "rss_mib": proc.memory_info().rss / 2**20,
                 }
             )

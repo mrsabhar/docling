@@ -165,7 +165,9 @@ def build_layout_options(args: argparse.Namespace):
             performance_hint=args.ov_hint,
             num_streams=args.ov_streams,
             cache_dir=args.ov_cache_dir,
-            inference_precision=None if args.ov_precision == "default" else args.ov_precision,
+            inference_precision=None
+            if args.ov_precision == "default"
+            else args.ov_precision,
         )
     return LayoutObjectDetectionOptions.from_preset(
         "layout_heron_default", engine_options=engine_options

@@ -72,7 +72,9 @@ def main() -> int:
     parser.add_argument("--label", default=None)
     parser.add_argument("--quick", action="store_true")
     parser.add_argument("--only", nargs="*", help="experiment names to run")
-    parser.add_argument("--skip", nargs="*", default=[], help="experiment names to skip")
+    parser.add_argument(
+        "--skip", nargs="*", default=[], help="experiment names to skip"
+    )
     parser.add_argument("--docs", nargs="*", help="subset of corpus ids")
     parser.add_argument("--no-roofline", action="store_true")
     args = parser.parse_args()
@@ -157,7 +159,15 @@ def main() -> int:
             continue
         cand = RESULTS_DIR / item["experiment"] / item["label"]
         if baseline.exists() and cand.exists():
-            run([py, str(SCRIPTS / "correctness.py"), "reference", str(baseline), str(cand)])
+            run(
+                [
+                    py,
+                    str(SCRIPTS / "correctness.py"),
+                    "reference",
+                    str(baseline),
+                    str(cand),
+                ]
+            )
     if baseline.exists():
         run([py, str(SCRIPTS / "correctness.py"), "groundtruth", str(baseline)])
 

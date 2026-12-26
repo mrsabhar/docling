@@ -96,7 +96,11 @@ def main() -> None:
 
     runs = collect(args.label)
     base = next(
-        (r for r in runs if r["experiment"] == "A-baseline" and r["suffix"] == "default"),
+        (
+            r
+            for r in runs
+            if r["experiment"] == "A-baseline" and r["suffix"] == "default"
+        ),
         None,
     )
     rows = [

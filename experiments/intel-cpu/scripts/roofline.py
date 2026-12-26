@@ -134,10 +134,17 @@ def count_model_flops(docs: list[dict[str, Any]], threads: int) -> dict[str, Any
 def combine(flops: dict[str, Any], summary: dict[str, Any], peak: float) -> list[dict]:
     rows = []
     for row in summary["documents"]:
-        if row["ocr"] != "off" or row["doc_id"] not in flops or row["doc_id"] == "_params":
+        if (
+            row["ocr"] != "off"
+            or row["doc_id"] not in flops
+            or row["doc_id"] == "_params"
+        ):
             continue
         f = flops[row["doc_id"]]
-        for stage, gflop in (("layout", f["layout_gflop"]), ("table", f["table_gflop"])):
+        for stage, gflop in (
+            ("layout", f["layout_gflop"]),
+            ("table", f["table_gflop"]),
+        ):
             seconds = row["stages_s"][stage]
             if gflop <= 0 or seconds <= 0:
                 continue

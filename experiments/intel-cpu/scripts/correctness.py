@@ -119,7 +119,8 @@ def repo_check(doc_path: Path, gt_base: Path) -> list[str]:
         md=gt_base.with_name(gt_base.name + ".md"),
     )
     return [
-        str(f) for f in check_conversion_result_v2(gt=gt, doc_result=result, generate=False)
+        str(f)
+        for f in check_conversion_result_v2(gt=gt, doc_result=result, generate=False)
     ]
 
 

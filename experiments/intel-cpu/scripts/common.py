@@ -119,13 +119,19 @@ def _windows_efficiency_classes() -> dict[int, tuple[int, int]]:
         ]
 
     class _Info(ctypes.Structure):
-        _fields_ = [("Size", wintypes.DWORD), ("Type", wintypes.DWORD), ("CpuSet", _CpuSet)]
+        _fields_ = [
+            ("Size", wintypes.DWORD),
+            ("Type", wintypes.DWORD),
+            ("CpuSet", _CpuSet),
+        ]
 
     kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
     needed = wintypes.ULONG(0)
     kernel32.GetSystemCpuSetInformation(None, 0, ctypes.byref(needed), None, 0)
     buf = ctypes.create_string_buffer(needed.value)
-    if not kernel32.GetSystemCpuSetInformation(buf, needed, ctypes.byref(needed), None, 0):
+    if not kernel32.GetSystemCpuSetInformation(
+        buf, needed, ctypes.byref(needed), None, 0
+    ):
         return {}
     classes: dict[int, tuple[int, int]] = {}
     offset = 0
