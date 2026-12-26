@@ -64,3 +64,41 @@ model cache helps only the cold start (init 4.6 s to 4.4 s).
 Each step: run the kit on at least one Xeon and one client system, keep
 byte-identical output or report an accuracy metric, and report the
 speed-up against the noise level of a repeated baseline.
+
+## 4. TableFormer results (started 2026-12-26)
+
+Profile inside the pipeline (11 tables, `scripts/tableformer_profile.py`):
+the tag decoder loop was 84 % of TableFormer time (872 steps, about 80 per
+table). The ResNet encoder (2 %), the transformer encoder (5 %) and the box
+decoder (6 %) are small. Root cause: in every step each of the 6 decoder
+layers projected the whole image memory (784 x 512) to keys/values again
+(about 4.9 GFLOP per step), and the keys/values of all earlier tags too.
+
+| Variant (OCR off, corpus) | Warm time | Speed-up | Table stage | Markdown vs baseline |
+|---|---:|---:|---:|---|
+| Baseline | 83.4 s | 1.00x | 1.00x | - |
+| T3: memory keys/values once per table (`tf_fast_decoder.py`) | 58.9 s | 1.42x | 1.57x | 9/9 identical |
+| T4: full key/value cache, PyTorch (`tf_openvino.py`, `torch-kv`) | 56.5 s | 1.48x | 1.81x | 9/9 identical |
+| T4: the same step compiled with OpenVINO | 313.9 s | 0.27x | 0.21x | 4/9 (all table documents change) |
+| T5: `torch-kv`, 2 torch threads (also for layout) | 79.6 s | 1.05x | 2.49x | 9/9 |
+| **T5: OpenVINO layout FP32 + `torch-kv`, 4 threads** | **49.1 s** | **1.70x** | 1.80x | **9/9 identical** |
+| T5: OpenVINO layout FP32 + `torch-kv`, 2 torch threads | 48.2 s | 1.73x | 1.79x | 9/9 |
+
+Findings:
+
+- The decoder fix is an algorithm change, not an Intel feature: it removes
+  redundant work, so it helps every CPU. Alone (no other load) one step goes
+  from 17-19 ms to 2.8 ms.
+- OpenVINO does not suit the per-step decoder: each call does little work and
+  the input shape grows by one tag per step, so overhead dominates, and the
+  small numeric differences accumulate over hundreds of steps and change the
+  table structure. Keep the decoder in PyTorch.
+- In the pipeline the decoder step is still about 6x slower than alone,
+  because layout and TableFormer threads compete for 4 cores. With the
+  OpenVINO layout engine the two use separate thread pools, which gives the
+  best result.
+- The corpus is now 49 s against the 31 s FP32 roofline (1.6x above it,
+  before 2.7x).
+- Next: OpenVINO for the ResNet + transformer encoder and the box decoder
+  (one call per table, large tensors; about 25 % of the remaining TableFormer
+  time), and a stage-aware thread budget.
