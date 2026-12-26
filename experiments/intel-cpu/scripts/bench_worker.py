@@ -265,6 +265,12 @@ def main() -> None:
     )
     parser.add_argument("--table-model", choices=["v1", "v2"], default="v1")
     parser.add_argument(
+        "--tf-decoder",
+        choices=["original", "torch-kv", "openvino"],
+        default="original",
+        help="experiment: TableFormer v1 tag decoder with key/value cache (tf_openvino.py)",
+    )
+    parser.add_argument(
         "--tf-cached-cross-attn",
         action="store_true",
         help="experiment: TableFormer v1 decoder computes memory keys/values once per table",
@@ -300,6 +306,15 @@ def main() -> None:
     sampler.set_phase("init")
     converter, opts = build_converter(args)
     converter.initialize_pipeline(InputFormat.PDF)
+    if args.tf_decoder != "original":
+        import tf_openvino
+
+        table_model = converter._get_pipeline(InputFormat.PDF).table_model
+        tf_openvino.install(
+            table_model.tf_predictor._model,
+            args.tf_decoder,
+            num_threads=opts.accelerator_options.num_threads,
+        )
     t_init = time.perf_counter()
 
     source = args.doc if args.doc.is_absolute() else REPO_ROOT / args.doc
@@ -361,6 +376,7 @@ def main() -> None:
             "rapidocr_params": parse_params(args.rapidocr_param),
             "table_model": args.table_model,
             "tf_cached_cross_attn": args.tf_cached_cross_attn,
+            "tf_decoder": args.tf_decoder,
             "table_mode": args.table_mode if args.table_model == "v1" else None,
             "ov_streams": args.ov_streams,
             "ov_cache_dir": str(args.ov_cache_dir) if args.ov_cache_dir else None,
