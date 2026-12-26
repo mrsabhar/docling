@@ -54,5 +54,17 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "C1-ocr-openvino",
+    "label": "cloud-emr-4vcpu-default",
+    "exit_code": 0,
+    "seconds": 684.2514309883118,
+    "worker_args": [
+      "--ocr-backend",
+      "openvino"
+    ],
+    "env": {},
+    "affinity": null
   }
 ]
