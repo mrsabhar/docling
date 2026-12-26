@@ -1,0 +1,205 @@
+{
+  "roofs": {
+    "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+    "threads": 4,
+    "torch": "2.16.0+cu132",
+    "cpu_capability": "AVX512",
+    "fp32_matmul_gflops": 513.5924831673427,
+    "fp32_matmul_gflops_1thread": 178.0809282061028,
+    "bf16_matmul_gflops": 2592.9402000300274,
+    "copy_bandwidth_gbs": 48.60886476738789,
+    "ridge_flop_per_byte": 10.565819334088138
+  },
+  "flops": {
+    "_params": {
+      "layout_params_m": 42.761907,
+      "table_params_m": 52.640341
+    },
+    "normal_4pages": {
+      "pages": 4,
+      "tables": 1,
+      "layout_calls": 2,
+      "layout_gflop": 550.049792,
+      "table_calls": 1,
+      "table_gflop": 176.794599424
+    },
+    "multi_page": {
+      "pages": 5,
+      "tables": 0,
+      "layout_calls": 2,
+      "layout_gflop": 687.56224,
+      "table_calls": 0,
+      "table_gflop": 0.0
+    },
+    "2206.01062": {
+      "pages": 9,
+      "tables": 5,
+      "layout_calls": 4,
+      "layout_gflop": 1237.612032,
+      "table_calls": 5,
+      "table_gflop": 3383.387377664
+    },
+    "2203.01017v2": {
+      "pages": 16,
+      "tables": 6,
+      "layout_calls": 7,
+      "layout_gflop": 2200.199168,
+      "table_calls": 6,
+      "table_gflop": 1601.060798464
+    },
+    "redp5110_sampled": {
+      "pages": 18,
+      "tables": 6,
+      "layout_calls": 9,
+      "layout_gflop": 2475.224064,
+      "table_calls": 6,
+      "table_gflop": 2252.510002176
+    },
+    "table_misidentified_as_form": {
+      "pages": 1,
+      "tables": 3,
+      "layout_calls": 1,
+      "layout_gflop": 137.512448,
+      "table_calls": 3,
+      "table_gflop": 450.506047488
+    },
+    "newspaper-00": {
+      "pages": 1,
+      "tables": 0,
+      "layout_calls": 1,
+      "layout_gflop": 137.512448,
+      "table_calls": 0,
+      "table_gflop": 0.0
+    },
+    "nemotron_multipage": {
+      "pages": 4,
+      "tables": 0,
+      "layout_calls": 2,
+      "layout_gflop": 550.049792,
+      "table_calls": 0,
+      "table_gflop": 0.0
+    },
+    "ocr_test": {
+      "pages": 1,
+      "tables": 0,
+      "layout_calls": 1,
+      "layout_gflop": 137.512448,
+      "table_calls": 0,
+      "table_gflop": 0.0
+    }
+  },
+  "achieved": [
+    {
+      "doc_id": "2203.01017v2",
+      "stage": "layout",
+      "gflop": 2200.199168,
+      "stage_s": 16.47981981700002,
+      "achieved_gflops": 133.50869077648224,
+      "share_of_fp32_peak": 0.259950632363483
+    },
+    {
+      "doc_id": "2203.01017v2",
+      "stage": "table",
+      "gflop": 1601.060798464,
+      "stage_s": 16.244304565999755,
+      "achieved_gflops": 98.56136296626146,
+      "share_of_fp32_peak": 0.19190577392883576
+    },
+    {
+      "doc_id": "2206.01062",
+      "stage": "layout",
+      "gflop": 1237.612032,
+      "stage_s": 9.175625540999931,
+      "achieved_gflops": 134.8803987771638,
+      "share_of_fp32_peak": 0.26262144248169617
+    },
+    {
+      "doc_id": "2206.01062",
+      "stage": "table",
+      "gflop": 3383.387377664,
+      "stage_s": 21.615976821999993,
+      "achieved_gflops": 156.5225298641376,
+      "share_of_fp32_peak": 0.3047601649051748
+    },
+    {
+      "doc_id": "multi_page",
+      "stage": "layout",
+      "gflop": 687.56224,
+      "stage_s": 3.397530045000053,
+      "achieved_gflops": 202.37120228321314,
+      "share_of_fp32_peak": 0.3940306934306805
+    },
+    {
+      "doc_id": "nemotron_multipage",
+      "stage": "layout",
+      "gflop": 550.049792,
+      "stage_s": 3.033661203000065,
+      "achieved_gflops": 181.3154980707937,
+      "share_of_fp32_peak": 0.35303378459243545
+    },
+    {
+      "doc_id": "newspaper-00",
+      "stage": "layout",
+      "gflop": 137.512448,
+      "stage_s": 0.6255317449999893,
+      "achieved_gflops": 219.83288474032977,
+      "share_of_fp32_peak": 0.42802979394210117
+    },
+    {
+      "doc_id": "normal_4pages",
+      "stage": "layout",
+      "gflop": 550.049792,
+      "stage_s": 3.343976388000044,
+      "achieved_gflops": 164.48973562548755,
+      "share_of_fp32_peak": 0.3202728642192612
+    },
+    {
+      "doc_id": "normal_4pages",
+      "stage": "table",
+      "gflop": 176.794599424,
+      "stage_s": 0.8917471620000015,
+      "achieved_gflops": 198.25641948496576,
+      "share_of_fp32_peak": 0.3860189274233757
+    },
+    {
+      "doc_id": "ocr_test",
+      "stage": "layout",
+      "gflop": 137.512448,
+      "stage_s": 0.7349234129999331,
+      "achieved_gflops": 187.11126298001412,
+      "share_of_fp32_peak": 0.36431853874903397
+    },
+    {
+      "doc_id": "redp5110_sampled",
+      "stage": "layout",
+      "gflop": 2475.224064,
+      "stage_s": 16.574497276999864,
+      "achieved_gflops": 149.3393146490678,
+      "share_of_fp32_peak": 0.2907739492760623
+    },
+    {
+      "doc_id": "redp5110_sampled",
+      "stage": "table",
+      "gflop": 2252.510002176,
+      "stage_s": 19.431237387000238,
+      "achieved_gflops": 115.92210816604813,
+      "share_of_fp32_peak": 0.22570834263607686
+    },
+    {
+      "doc_id": "table_misidentified_as_form",
+      "stage": "layout",
+      "gflop": 137.512448,
+      "stage_s": 0.7014821310000343,
+      "achieved_gflops": 196.03129135158724,
+      "share_of_fp32_peak": 0.3816864494251463
+    },
+    {
+      "doc_id": "table_misidentified_as_form",
+      "stage": "table",
+      "gflop": 450.506047488,
+      "stage_s": 2.297318486999984,
+      "achieved_gflops": 196.10082365040537,
+      "share_of_fp32_peak": 0.38182183360832067
+    }
+  ]
+}
