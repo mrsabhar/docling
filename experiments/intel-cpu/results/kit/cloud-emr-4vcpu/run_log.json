@@ -102,5 +102,21 @@
     ],
     "env": {},
     "affinity": null
+  },
+  {
+    "experiment": "D1-threads",
+    "label": "cloud-emr-4vcpu-pcores-pinned",
+    "skipped": "not a hybrid CPU"
+  },
+  {
+    "experiment": "D2-omp-passive",
+    "label": "cloud-emr-4vcpu-default",
+    "exit_code": 0,
+    "seconds": 511.00779461860657,
+    "worker_args": [],
+    "env": {
+      "OMP_WAIT_POLICY": "PASSIVE"
+    },
+    "affinity": null
   }
 ]
